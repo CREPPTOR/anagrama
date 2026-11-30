@@ -1,0 +1,87 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Juego de Anagramas</title>
+
+    <link rel="stylesheet" href="{{ url_for('style') }}">
+</head>
+
+<body>
+
+    <div class="contenedor">
+        <header class="cabecera">
+            <p class="etiqueta">CIRCUITO 01 <span>//</span> RETO DE PALABRAS</p>
+        </header>
+
+        {% if terminado %}
+        <h1>¡Reto completado!</h1>
+
+        <p class="descripcion">
+            Has descifrado todas las palabras. Tu puntuación final:
+        </p>
+
+        <div class="puntuacion puntuacion-final">
+            <span class="puntuacion-label">PUNTUACIÓN FINAL</span>
+            <span class="puntuacion-valor">{{ puntos }}</span>
+        </div>
+
+        <div class="reiniciar-contenedor">
+            <a href="{{ url_for('reiniciar') }}" class="reiniciar">
+                Jugar de nuevo
+            </a>
+        </div>
+        {% else %}
+        <h1>Juego de <span>Anagramas</span></h1>
+
+        <p class="descripcion">
+            Descifra la secuencia. Ordena las letras y demuestra tu ingenio.
+        </p>
+
+        <div class="puntuacion">
+            <span class="puntuacion-label">PUNTOS</span>
+            <span class="puntuacion-valor">{{ puntos }}</span>
+        </div>
+
+        <h2>¿Qué palabra es?</h2>
+
+        <div class="anagrama">
+            {{ anagrama | upper }}
+        </div>
+
+        <form method="POST">
+
+            <input
+                type="text"
+                name="respuesta"
+                placeholder="INGRESA TU RESPUESTA"
+                required
+                autocomplete="off"
+                aria-label="Escribe tu respuesta"
+            >
+
+            <button type="submit">
+                Comprobar respuesta <span aria-hidden="true">→</span>
+            </button>
+
+        </form>
+
+        {% if mensaje %}
+            <p class="mensaje mensaje-{{ tipo_mensaje }}" role="status" aria-live="polite">{{ mensaje }}</p>
+        {% endif %}
+
+        <div class="reiniciar-contenedor">
+            <a href="{{ url_for('reiniciar') }}" class="reiniciar">
+                Reiniciar juego
+            </a>
+        </div>
+        {% endif %}
+
+    </div>
+
+</body>
+</html>
