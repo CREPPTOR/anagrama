@@ -7,6 +7,7 @@ Aplicacion web basada en Flask donde el jugador debe ordenar las letras de un an
 - Juego de ocho palabras aleatorias.
 - Anagramas generados automaticamente.
 - Sistema de puntuacion de 10 puntos por respuesta correcta.
+- Sistema de vidas(3)
 - Mensajes de acierto y error.
 - Reinicio de la partida.
 - Diseno adaptable para escritorio y dispositivos movidos.
@@ -50,7 +51,8 @@ http://127.0.0.1:5000/
 3. Escribe la palabra correspondiente.
 4. Pulsa **Comprobar respuesta**.
 5. Cada acierto suma 10 puntos.
-6. Usa **Reiniciar juego** para comenzar una partida nueva.
+6. Respuesta incorrecta se le removerá una vida
+7.  Usa **Reiniciar juego** para comenzar una partida nueva.
 
 ## Estructura del proyecto
 
