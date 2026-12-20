@@ -16,13 +16,24 @@
     <div class="contenedor">
         <header class="cabecera">
             <p class="etiqueta">CIRCUITO 01 <span>//</span> RETO DE PALABRAS</p>
+            <div class="vidas" role="img" aria-label="Vidas restantes: {{ vidas }} de 3">
+                {% for numero in range(3) %}
+                <span class="corazon {% if numero < vidas %}corazon-activo{% endif %}" aria-hidden="true">
+                    {% if numero < vidas %}♥{% else %}♡{% endif %}
+                </span>
+                {% endfor %}
+            </div>
         </header>
 
         {% if terminado %}
-        <h1>¡Reto completado!</h1>
+        <h1>{% if perdido %}¡Te quedaste sin vidas!{% else %}¡Reto completado!{% endif %}</h1>
 
         <p class="descripcion">
+            {% if perdido %}
+            Se acabaron tus oportunidades. Tu puntuación final:
+            {% else %}
             Has descifrado todas las palabras. Tu puntuación final:
+            {% endif %}
         </p>
 
         <div class="puntuacion puntuacion-final">

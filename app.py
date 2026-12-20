@@ -35,12 +35,17 @@ def style():
 def inicio():
     if "palabras_pendientes" not in session:
         session["puntos"] = 0
+        session["vidas"] = 3
         orden = palabras.copy()
         random.shuffle(orden)
         session["palabra"] = orden.pop()
         session["palabras_pendientes"] = orden
         session["anagrama"] = desordenar(session["palabra"])
         session["terminado"] = False
+        session["perdido"] = False
+
+    session.setdefault("vidas", 3)
+    session.setdefault("perdido", False)
 
     mensaje = ""
     tipo_mensaje = ""
@@ -64,16 +69,22 @@ def inicio():
                 session.pop("anagrama")
 
         else:
+            session["vidas"] -= 1
             mensaje = "Respuesta incorrecta. Inténtalo otra vez."
             tipo_mensaje = "error"
+            if session["vidas"] == 0:
+                session["terminado"] = True
+                session["perdido"] = True
 
     return render_template(
         "index.html",
         anagrama=session.get("anagrama"),
         puntos=session["puntos"],
+        vidas=session["vidas"],
         mensaje=mensaje,
         tipo_mensaje=tipo_mensaje,
-        terminado=session["terminado"]
+        terminado=session["terminado"],
+        perdido=session["perdido"]
     )
 
 @app.route("/reiniciar")
